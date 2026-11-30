@@ -1,0 +1,6 @@
+{
+  "name": "Farsi-Joon",
+  "description": "Official website for Farsi-Joon, the premier Persian language learning app for the global Persian diaspora.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
