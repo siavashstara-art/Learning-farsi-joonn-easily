@@ -26,6 +26,11 @@ import {
   Smartphone,
   Globe
 } from 'lucide-react';
+import heroBannerImg from './assets/images/farsi_joon_hero_banner_1796026684584.jpg';
+import alphabetCardImg from './assets/images/farsi_joon_alphabet_card_1796026684697.jpg';
+import appPreviewImg from './assets/images/farsi_joon_app_preview_1796026683756.jpg';
+import audioStoriesImg from './assets/images/farsi_joon_audio_stories_1796026684049.jpg';
+import founderPortraitImg from './assets/images/founder_portrait_edited_1796049875199.jpg';
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -150,7 +155,7 @@ export default function App() {
 
             <div className="text-xs text-slate-500 pt-2 flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-[#0d5c5f]" />
-              <span>Offline-first learning · No intrusive ads · Secure & privacy-focused</span>
+              <span>20 free offline lessons · Zero ads during learning · Optional cloud sync</span>
             </div>
           </div>
 
@@ -158,7 +163,7 @@ export default function App() {
             <div className="absolute -inset-4 bg-gradient-to-tr from-[#0d5c5f]/20 via-[#f6b352]/20 to-[#f26b5b]/25 rounded-3xl blur-2xl -z-10"></div>
             <div className="relative w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white">
               <img 
-                src="/src/assets/images/farsi_joon_hero_banner_1796026684584.jpg" 
+                src={heroBannerImg} 
                 alt="Farsi-Joon App Preview" 
                 className="w-full h-auto object-cover hover:scale-105 transition-transform duration-700"
                 referrerPolicy="no-referrer"
@@ -174,7 +179,7 @@ export default function App() {
           <div className="lg:col-span-5">
             <div className="relative rounded-3xl overflow-hidden shadow-xl border-4 border-[#faf8f5]">
               <img 
-                src="/src/assets/images/farsi_joon_alphabet_card_1796026684697.jpg" 
+                src={alphabetCardImg} 
                 alt="Persian Alphabet Cards" 
                 className="w-full h-auto object-cover"
                 referrerPolicy="no-referrer"
@@ -194,18 +199,22 @@ export default function App() {
               <strong className="text-slate-900 font-bold">Farsi-Joon</strong> (affectionately named "Dear Farsi") is crafted with warmth and pedagogical care. We combine bite-sized alphabet lessons, captivating audio stories, vocabulary drills, and cultural wisdom into an intuitive experience designed specifically for heritage learners.
             </p>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-4">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4">
               <div className="p-4 bg-[#faf8f5] rounded-2xl border border-amber-900/10">
-                <div className="text-2xl font-extrabold text-[#0d5c5f]">32</div>
-                <div className="text-xs font-medium text-slate-600 mt-1">Interactive Letters</div>
+                <div className="text-2xl font-extrabold text-[#0d5c5f]">20</div>
+                <div className="text-xs font-medium text-slate-600 mt-1">Offline Lessons</div>
               </div>
               <div className="p-4 bg-[#faf8f5] rounded-2xl border border-amber-900/10">
-                <div className="text-2xl font-extrabold text-[#f26b5b]">500+</div>
-                <div className="text-xs font-medium text-slate-600 mt-1">Diaspora Vocabulary</div>
+                <div className="text-2xl font-extrabold text-[#f26b5b]">3</div>
+                <div className="text-xs font-medium text-slate-600 mt-1">Alphabet Modules</div>
               </div>
               <div className="p-4 bg-[#faf8f5] rounded-2xl border border-amber-900/10">
-                <div className="text-2xl font-extrabold text-[#e88846]">100%</div>
-                <div className="text-xs font-medium text-slate-600 mt-1">Offline Capable</div>
+                <div className="text-2xl font-extrabold text-[#e88846]">4</div>
+                <div className="text-xs font-medium text-slate-600 mt-1">Cultural Stories</div>
+              </div>
+              <div className="p-4 bg-[#faf8f5] rounded-2xl border border-amber-900/10">
+                <div className="text-2xl font-extrabold text-[#0d5c5f]">Free</div>
+                <div className="text-xs font-medium text-slate-600 mt-1">Zero Learning Ads</div>
               </div>
             </div>
           </div>
@@ -281,7 +290,7 @@ export default function App() {
               <div className="lg:col-span-6">
                 <div className="rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-white">
                   <img 
-                    src="/src/assets/images/farsi_joon_alphabet_card_1796026684697.jpg" 
+                    src={alphabetCardImg} 
                     alt="Alphabet Learning" 
                     className="w-full h-auto object-cover"
                     referrerPolicy="no-referrer"
@@ -304,22 +313,22 @@ export default function App() {
                 <ul className="space-y-3 text-sm text-slate-700 font-medium">
                   <li className="flex items-center gap-3">
                     <CheckCircle2 className="w-5 h-5 text-[#f26b5b] shrink-0" />
-                    <span>Categorized thematic decks (Family, Food, Greetings, Culture)</span>
+                    <span>20 structured offline lessons covering everyday diaspora life</span>
                   </li>
                   <li className="flex items-center gap-3">
                     <CheckCircle2 className="w-5 h-5 text-[#f26b5b] shrink-0" />
-                    <span>Smart spaced-repetition flashcards for long-term memory</span>
+                    <span>Smart Leitner spaced-repetition review for long-term memory</span>
                   </li>
                   <li className="flex items-center gap-3">
                     <CheckCircle2 className="w-5 h-5 text-[#f26b5b] shrink-0" />
-                    <span>Phonetic transliteration support for beginners</span>
+                    <span>Local pronunciation practice & optional Gemini AI Persian Tutor</span>
                   </li>
                 </ul>
               </div>
               <div className="lg:col-span-6">
                 <div className="rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-white">
                   <img 
-                    src="/src/assets/images/farsi_joon_app_preview_1796026683756.jpg" 
+                    src={appPreviewImg} 
                     alt="Vocabulary App Preview" 
                     className="w-full h-auto object-cover"
                     referrerPolicy="no-referrer"
@@ -357,7 +366,7 @@ export default function App() {
               <div className="lg:col-span-6">
                 <div className="rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-white">
                   <img 
-                    src="/src/assets/images/farsi_joon_audio_stories_1796026684049.jpg" 
+                    src={audioStoriesImg} 
                     alt="Audio Stories" 
                     className="w-full h-auto object-cover"
                     referrerPolicy="no-referrer"
@@ -401,7 +410,7 @@ export default function App() {
               <div className="lg:col-span-6">
                 <div className="rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-white">
                   <img 
-                    src="/src/assets/images/farsi_joon_app_preview_1796026683756.jpg" 
+                    src={appPreviewImg} 
                     alt="Quiz Preview" 
                     className="w-full h-auto object-cover"
                     referrerPolicy="no-referrer"
@@ -458,7 +467,7 @@ export default function App() {
           <div className="lg:col-span-6">
             <div className="rounded-3xl overflow-hidden shadow-xl border-4 border-[#faf8f5]">
               <img 
-                src="/src/assets/images/farsi_joon_audio_stories_1796026684049.jpg" 
+                src={audioStoriesImg} 
                 alt="Audio Storytelling" 
                 className="w-full h-auto object-cover"
                 referrerPolicy="no-referrer"
@@ -485,19 +494,19 @@ export default function App() {
             <div className="w-14 h-14 rounded-2xl bg-[#0d5c5f]/10 text-[#0d5c5f] flex items-center justify-center">
               <WifiOff className="w-7 h-7" />
             </div>
-            <h3 className="text-xl font-bold text-slate-900">100% Offline-Friendly</h3>
+            <h3 className="text-xl font-bold text-slate-900">Free & Offline-First Core</h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Download lessons, vocabulary decks, and audio stories directly to your device. Learn on flights, road trips, or wherever life takes you without needing an active internet connection.
+              All 20 lessons, 3 alphabet sections, 4 cultural stories, smart Leitner review, and local pronunciation practice are 100% free and work offline without needing an internet connection.
             </p>
           </div>
 
           <div className="p-8 bg-white rounded-3xl border border-amber-900/10 shadow-sm flex flex-col gap-4 text-left hover:shadow-md transition-shadow">
             <div className="w-14 h-14 rounded-2xl bg-[#f26b5b]/10 text-[#f26b5b] flex items-center justify-center">
-              <BookOpen className="w-7 h-7" />
+              <ShieldCheck className="w-7 h-7" />
             </div>
-            <h3 className="text-xl font-bold text-slate-900">Structured & Pedagogical</h3>
+            <h3 className="text-xl font-bold text-slate-900">Zero Ads During Learning</h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Designed by experienced language educators and linguists specialising in heritage acquisition. Systematic progression from absolute beginner to conversational confidence.
+              Our strict Ad Placement Policy keeps every lesson, exercise, vocabulary drill, quiz, and cultural story completely distraction-free — with an optional $4.99 one-time lifetime ad-free upgrade.
             </p>
           </div>
 
@@ -505,9 +514,9 @@ export default function App() {
             <div className="w-14 h-14 rounded-2xl bg-[#f6b352]/10 text-[#f6b352] flex items-center justify-center">
               <Heart className="w-7 h-7" />
             </div>
-            <h3 className="text-xl font-bold text-slate-900">Culturally Rich & Warm</h3>
+            <h3 className="text-xl font-bold text-slate-900">Cloud Sync & AI Tutor</h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Immerse yourself in authentic Persian art, cuisine vocabulary, seasonal celebrations like Nowruz and Yalda, and timeless poetry that connects you to your ancestry.
+              Sign in optionally with Google to sync your progress across devices via Firebase, and practice real Persian conversations with our built-in Gemini AI Tutor (up to 10 daily messages).
             </p>
           </div>
         </div>
@@ -522,7 +531,7 @@ export default function App() {
           
           <div className="relative w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border-4 border-[#faf8f5] bg-white my-2">
             <img 
-              src="/src/assets/images/founder_portrait_edited_1796049875199.jpg" 
+              src={founderPortraitImg} 
               alt="Farsi-Joon Founder Portrait" 
               className="w-full h-auto object-cover"
               referrerPolicy="no-referrer"
@@ -557,22 +566,23 @@ export default function App() {
 
           <div className="flex flex-wrap justify-center gap-4 pt-4">
             <a 
-              href="#" 
-              onClick={(e) => { e.preventDefault(); alert('Official Google Play store link will be updated upon final store publication. Thank you for your interest!'); }}
+              href="https://play.google.com/store/apps/details?id=com.tavana.farsijoon" 
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center gap-3 bg-white hover:bg-slate-100 text-slate-900 px-8 py-4 rounded-2xl font-bold shadow-xl transition-all transform hover:-translate-y-0.5"
             >
               <div className="w-7 h-7 bg-[#0d5c5f] text-white rounded-lg flex items-center justify-center">
                 <Download className="w-4 h-4 text-[#f6b352]" />
               </div>
               <div className="text-left">
-                <div className="text-[10px] uppercase tracking-wider text-slate-500 font-medium">Coming soon to</div>
+                <div className="text-[10px] uppercase tracking-wider text-slate-500 font-medium">Get it on</div>
                 <div className="text-base font-extrabold -mt-0.5">Google Play Store</div>
               </div>
             </a>
           </div>
 
-          <div className="text-xs text-teal-200 opacity-80 pt-2">
-            Official Store URL placeholder — check back soon for direct Android installation.
+          <div className="text-xs text-teal-200 opacity-90 pt-2 font-mono">
+            Android Package ID: com.tavana.farsijoon
           </div>
         </div>
       </section>
@@ -592,20 +602,20 @@ export default function App() {
         <div className="max-w-3xl mx-auto space-y-4 text-left">
           {[
             {
-              q: 'Who is Farsi-Joon designed for?',
-              a: 'Farsi-Joon is specially designed for the global Persian diaspora — children, teenagers, and adults with Persian heritage who want to reconnect with their mother tongue, read poetry, speak with family, and understand cultural roots.'
+              q: 'Are the lessons and alphabet modules really free?',
+              a: 'Yes! All 20 offline lessons, 3 alphabet sections, 4 cultural stories (including Nowruz and Yalda), smart Leitner review, and local pronunciation practice are forever free — with zero ads shown during learning.'
             },
             {
-              q: 'Do I need an internet connection to use the app?',
-              a: 'No! Farsi-Joon is built with an offline-first philosophy. Once you download your lessons and audio stories, you can practice anywhere, even without Wi-Fi.'
+              q: 'Do I need an internet connection or an account to use Farsi-Joon?',
+              a: 'No! All core lessons, audio stories, and Leitner review work completely offline without signing in. You can optionally sign in with Google to back up and sync your progress across devices, or use the online Gemini AI Persian Tutor.'
             },
             {
-              q: 'Is Farsi-Joon suitable for absolute beginners?',
-              a: 'Yes! We start right from the very beginning with alphabet recognition, stroke order, and basic phonetics before progressing to everyday vocabulary and sentence structure.'
+              q: 'What does the optional $4.99 lifetime upgrade include?',
+              a: 'Farsi-Joon offers a single, optional one-time purchase ($4.99 USD) via Google Play Billing to permanently remove all non-learning promotional slots and support ongoing development, with easy Restore Purchase support.'
             },
             {
-              q: 'How can I request account or data deletion?',
-              a: 'You can request full account and data deletion at any time by visiting our Account Deletion page linked in the footer or by emailing us directly at learnfarsijoon@gmail.com.'
+              q: 'How can I delete my account and cloud data?',
+              a: 'You can permanently delete your account and cloud sync data instantly inside the app under Settings → Delete Account, or by visiting our Account Deletion page and emailing learnfarsijoon@gmail.com.'
             },
             {
               q: 'How do I contact support if I need help?',

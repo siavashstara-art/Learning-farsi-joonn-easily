@@ -4,6 +4,7 @@
  */
 
 import React from 'react';
+import { createRoot } from 'react-dom/client';
 import { Sparkles, ArrowLeft, FileText } from 'lucide-react';
 
 export default function TermsPage() {
@@ -27,63 +28,65 @@ export default function TermsPage() {
       <main className="flex-grow max-w-4xl mx-auto px-6 py-12 lg:py-16 text-left">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#0d5c5f]/10 text-[#0d5c5f] rounded-full text-xs font-bold mb-6">
           <FileText className="w-4 h-4 text-[#0d5c5f]" />
-          <span>Legal & Compliance</span>
+          <span>Legal & Service Terms</span>
         </div>
 
         <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
           Terms of Service
         </h1>
         <p className="text-xs text-slate-500 mb-8 pb-4 border-b border-amber-900/10">
-          Last updated: November 30, 2026 | Contact: learnfarsijoon@gmail.com
+          Effective Date: December 1, 2026 | App ID: com.tavana.farsijoon | Contact: learnfarsijoon@gmail.com
         </p>
 
         <div className="space-y-8 text-sm sm:text-base text-slate-700 leading-relaxed">
-          <div className="p-4 bg-amber-50 border border-amber-200 rounded-2xl text-xs text-amber-900 font-medium">
-            <strong>Owner Confirmation Note:</strong> These Terms of Service are a draft template. App owners should review subscription tiers, refund policies, intellectual property rights, and governing jurisdictions with legal counsel prior to official commercial release.
-          </div>
-
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900">1. Acceptance of Terms</h2>
             <p>
-              By downloading, accessing, or using the Farsi-Joon mobile application or website, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our services.
+              By downloading, accessing, or using the Farsi-Joon Android application (<code className="text-xs bg-amber-900/5 px-1.5 py-0.5 rounded font-mono">com.tavana.farsijoon</code>) or official website, you agree to be bound by these Terms of Service. If you do not agree, please do not use the application or website.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900">2. Description of Service</h2>
+            <h2 className="text-xl font-bold text-slate-900">2. Free Core Curriculum & Ad-Free Learning</h2>
             <p>
-              Farsi-Joon is an educational application providing Persian language lessons, vocabulary drills, audio stories, and cultural content for heritage learners and diaspora communities.
+              Farsi-Joon provides forever-free access to all 20 offline Persian lessons, 3 alphabet learning modules, 4 cultural stories, smart Leitner spaced-repetition review, and local pronunciation practice. We maintain a strict policy prohibiting advertisements during active learning screens (lessons, exercises, vocabulary drills, quizzes, and stories).
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900">3. User Conduct & Accounts</h2>
+            <h2 className="text-xl font-bold text-slate-900">3. Optional One-Time Purchase & Restore Purchase</h2>
             <p>
-              You agree to use Farsi-Joon for lawful educational purposes only. You are responsible for maintaining the security of your account credentials and for all activities that occur under your account.
+              Farsi-Joon offers an optional one-time lifetime upgrade (<code className="text-xs bg-amber-900/5 px-1.5 py-0.5 rounded font-mono">farsi_joon_ad_free_lifetime</code>, priced at $4.99 USD or local Google Play equivalent) via Google Play Billing 7.1.1 to permanently disable non-learning promotional placements.
+            </p>
+            <ul className="list-disc pl-6 space-y-2">
+              <li>There are no recurring subscriptions or hidden fees.</li>
+              <li>Purchases are tied to your Google Play account and can be restored anytime using the <strong>Restore Purchase</strong> button inside Settings.</li>
+              <li>All billing and refund requests are governed by Google Play's standard payment and refund policies.</li>
+            </ul>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold text-slate-900">4. Optional Cloud Sync & AI Persian Tutor</h2>
+            <p>
+              You may optionally sign in with Google to synchronize learning progress across devices via Firebase. The built-in AI Persian Tutor (powered by Gemini) is provided for educational language practice subject to fair-use limits (10 daily messages) and Firebase App Check verification.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900">4. Intellectual Property</h2>
+            <h2 className="text-xl font-bold text-slate-900">5. Intellectual Property</h2>
             <p>
-              All application content, curriculum design, audio recordings, artwork, graphics, and trademarks associated with Farsi-Joon are the exclusive property of Farsi-Joon and protected by international intellectual property laws.
+              All curriculum content, cultural stories, illustrations, branding, and software associated with Farsi-Joon are the intellectual property of Farsi-Joon and may not be copied, redistributed, or resold without written permission.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900">5. Limitation of Liability</h2>
+            <h2 className="text-xl font-bold text-slate-900">6. Limitation of Liability & Contact</h2>
             <p>
-              Farsi-Joon is provided on an "as is" and "as available" basis without warranties of any kind, whether express or implied. We do not guarantee uninterrupted or error-free operation.
+              Farsi-Joon is provided on an "as is" basis for educational purposes. For support, billing questions, or legal inquiries, please contact:
             </p>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900">6. Contact Information</h2>
-            <p>
-              For inquiries regarding these Terms of Service, please contact us at:
-            </p>
-            <div className="p-4 bg-white rounded-xl border border-amber-900/10 font-semibold text-slate-900">
-              Email: <a href="mailto:learnfarsijoon@gmail.com" className="text-[#0d5c5f] hover:underline">learnfarsijoon@gmail.com</a>
+            <div className="p-4 bg-white rounded-xl border border-amber-900/10 font-semibold text-slate-900 space-y-1">
+              <div>Email: <a href="mailto:learnfarsijoon@gmail.com" className="text-[#0d5c5f] hover:underline">learnfarsijoon@gmail.com</a></div>
+              <div className="text-xs text-slate-500">Application ID: com.tavana.farsijoon</div>
             </div>
           </section>
         </div>
@@ -91,11 +94,10 @@ export default function TermsPage() {
 
       {/* Footer */}
       <footer className="bg-slate-900 text-slate-400 py-12 px-6 lg:px-12 text-xs text-center border-t border-slate-800">
-        <p>© 2026 Farsi-Joon. All rights reserved. · <a href="index.html" className="text-teal-400 hover:underline">Home</a> · <a href="support.html" className="text-teal-400 hover:underline">Support</a></p>
+        <p>© 2026 Farsi-Joon. All rights reserved. · <a href="index.html" className="text-teal-400 hover:underline">Home</a> · <a href="privacy.html" className="text-teal-400 hover:underline">Privacy Policy</a> · <a href="support.html" className="text-teal-400 hover:underline">Support</a></p>
       </footer>
     </div>
   );
 }
 
-import { createRoot } from 'react-dom/client';
 createRoot(document.getElementById('root')!).render(<TermsPage />);

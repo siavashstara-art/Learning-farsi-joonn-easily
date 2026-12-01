@@ -4,6 +4,7 @@
  */
 
 import React, { useState } from 'react';
+import { createRoot } from 'react-dom/client';
 import { Sparkles, ArrowLeft, Mail, MessageCircle, Send, CheckCircle2, HelpCircle } from 'lucide-react';
 
 export default function SupportPage() {
@@ -14,7 +15,13 @@ export default function SupportPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || !message) return;
+    if (!email.trim() || !message.trim()) return;
+
+    const subject = encodeURIComponent(`Farsi-Joon Support Request${name.trim() ? ` from ${name.trim()}` : ''}`);
+    const body = encodeURIComponent(
+      `Name: ${name.trim() || 'Not provided'}\nReply-To Email: ${email.trim()}\nApp: Farsi-Joon (com.tavana.farsijoon)\n\nMessage:\n${message.trim()}`
+    );
+    window.location.href = `mailto:learnfarsijoon@gmail.com?subject=${subject}&body=${body}`;
     setSent(true);
   };
 
@@ -45,7 +52,7 @@ export default function SupportPage() {
           Support & Contact
         </h1>
         <p className="text-xs text-slate-500 mb-8 pb-4 border-b border-amber-900/10">
-          We are here to help you on your Persian learning journey | Email: learnfarsijoon@gmail.com
+          Farsi-Joon (com.tavana.farsijoon) | Email: learnfarsijoon@gmail.com
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
@@ -54,7 +61,7 @@ export default function SupportPage() {
               <Mail className="w-6 h-6" />
             </div>
             <div className="text-base font-bold text-slate-900">Direct Email</div>
-            <p className="text-xs text-slate-600">Reach our support team anytime at:</p>
+            <p className="text-xs text-slate-600">Reach our support team anytime for lessons, sync, or Restore Purchase help:</p>
             <a href="mailto:learnfarsijoon@gmail.com" className="text-xs font-bold text-[#0d5c5f] hover:underline">
               learnfarsijoon@gmail.com
             </a>
@@ -87,11 +94,19 @@ export default function SupportPage() {
           {sent ? (
             <div className="p-6 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-start gap-4 text-emerald-900">
               <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" />
-              <div className="space-y-1">
-                <div className="font-bold text-base">Message Sent Successfully!</div>
+              <div className="space-y-2">
+                <div className="font-bold text-base">Email Draft Opened</div>
                 <p className="text-xs text-emerald-800 leading-relaxed">
-                  Thank you for reaching out, {name || 'learner'}. We have received your message and will get back to you at <strong className="font-semibold">{email}</strong> shortly.
+                  Thank you, {name || 'learner'}. Your email client should open with a message addressed to <strong className="font-semibold">learnfarsijoon@gmail.com</strong>. Please press Send in your email app to deliver it.
                 </p>
+                <button
+                  type="button"
+                  onClick={() => setSent(false)}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0d5c5f] hover:underline pt-1"
+                >
+                  <Mail className="w-3.5 h-3.5" />
+                  <span>Write another message</span>
+                </button>
               </div>
             </div>
           ) : (
@@ -127,7 +142,7 @@ export default function SupportPage() {
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Ask about app features, lessons, or support..."
+                  placeholder="Ask about lessons, Google Sign-In cloud sync, Restore Purchase, or feedback..."
                   className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0d5c5f] bg-[#faf8f5] text-sm"
                 ></textarea>
               </div>
@@ -137,7 +152,7 @@ export default function SupportPage() {
                 className="px-6 py-3.5 bg-[#0d5c5f] hover:bg-[#09484b] text-white font-bold text-sm rounded-xl shadow transition-colors flex items-center gap-2"
               >
                 <Send className="w-4 h-4 text-[#f6b352]" />
-                <span>Send Message to Support</span>
+                <span>Open Support Email</span>
               </button>
             </form>
           )}
@@ -152,5 +167,4 @@ export default function SupportPage() {
   );
 }
 
-import { createRoot } from 'react-dom/client';
 createRoot(document.getElementById('root')!).render(<SupportPage />);

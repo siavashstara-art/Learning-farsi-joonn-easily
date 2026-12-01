@@ -4,6 +4,7 @@
  */
 
 import React from 'react';
+import { createRoot } from 'react-dom/client';
 import { Sparkles, ArrowLeft, Shield } from 'lucide-react';
 
 export default function PrivacyPage() {
@@ -27,71 +28,80 @@ export default function PrivacyPage() {
       <main className="flex-grow max-w-4xl mx-auto px-6 py-12 lg:py-16 text-left">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#0d5c5f]/10 text-[#0d5c5f] rounded-full text-xs font-bold mb-6">
           <Shield className="w-4 h-4 text-[#0d5c5f]" />
-          <span>Legal & Compliance</span>
+          <span>Legal & Google Play Data Safety</span>
         </div>
 
         <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
           Privacy Policy
         </h1>
         <p className="text-xs text-slate-500 mb-8 pb-4 border-b border-amber-900/10">
-          Last updated: November 30, 2026 | Contact: learnfarsijoon@gmail.com
+          Effective Date: December 1, 2026 | App ID: com.tavana.farsijoon | Contact: learnfarsijoon@gmail.com
         </p>
 
         <div className="space-y-8 text-sm sm:text-base text-slate-700 leading-relaxed">
-          <div className="p-4 bg-amber-50 border border-amber-200 rounded-2xl text-xs text-amber-900 font-medium">
-            <strong>Owner Confirmation Note:</strong> This Privacy Policy is a draft template. App owners should review data collection practices, cloud storage providers, analytics tools, and local privacy regulations (such as GDPR or CCPA) to ensure complete alignment with their operational practices before final public launch.
-          </div>
-
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900">1. Introduction</h2>
+            <h2 className="text-xl font-bold text-slate-900">1. Overview</h2>
             <p>
-              Welcome to Farsi-Joon ("we," "our," or "us"). We respect your privacy and are committed to protecting your personal data. This Privacy Policy explains how we collect, use, and safeguard your information when you use our mobile application and website.
+              Farsi-Joon (package ID <code className="text-xs bg-amber-900/5 px-1.5 py-0.5 rounded font-mono">com.tavana.farsijoon</code>) is an educational Persian language learning application built for the global Persian diaspora. We respect your privacy and collect only the minimum data required for optional cloud features. All 20 core lessons, 3 alphabet modules, 4 cultural stories, Leitner spaced-repetition review, and local pronunciation practice operate offline without requiring sign-in.
             </p>
           </section>
 
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900">2. Information We Collect</h2>
-            <p>
-              Depending on how you interact with Farsi-Joon, we may collect minimal necessary information to provide your learning experience:
-            </p>
             <ul className="list-disc pl-6 space-y-2">
-              <li><strong>Account Information:</strong> If you create an optional profile or sign in, we may collect your email address and display name. [Requires owner confirmation if third-party login or anonymous usage is enabled].</li>
-              <li><strong>Learning Progress:</strong> Quiz scores, streak counts, completed lessons, and vocabulary mastery are stored locally on your device and optionally synced to cloud servers if signed in.</li>
-              <li><strong>Device & Usage Data:</strong> Basic diagnostic logs and crash reports to improve application stability and performance.</li>
+              <li>
+                <strong>Optional Google Sign-In (Credential Manager):</strong> If you choose to sign in to enable cloud sync, we receive your Google account user ID, display name, and email address via Firebase Authentication.
+              </li>
+              <li>
+                <strong>Learning Progress & Preferences (Cloud Sync):</strong> When signed in, your lesson completion, Leitner review states, preferences, and verified ad-free entitlement status (<code className="text-xs bg-amber-900/5 px-1.5 py-0.5 rounded font-mono">adFreeVerified</code>) are synced securely with Google Firebase Firestore. If you do not sign in, this data stays strictly local on your device.
+              </li>
+              <li>
+                <strong>AI Persian Tutor (Gemini API & App Check):</strong> When you voluntarily send practice prompts to the online AI Persian Tutor (up to 10 daily messages), your text prompts are transmitted securely over HTTPS and protected with Firebase App Check to generate educational language responses.
+              </li>
+              <li>
+                <strong>In-App Purchases (Google Play Billing):</strong> If you purchase the optional one-time lifetime ad-free upgrade (<code className="text-xs bg-amber-900/5 px-1.5 py-0.5 rounded font-mono">farsi_joon_ad_free_lifetime</code>), payment processing is handled exclusively by Google Play. Farsi-Joon never sees or stores your credit card or payment details.
+              </li>
             </ul>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900">3. How We Use Your Information</h2>
-            <p>We use collected data solely for the following purposes:</p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>To provide, maintain, and personalize your Farsi learning experience.</li>
-              <li>To save your progress, streaks, and offline downloads across sessions.</li>
-              <li>To respond to support inquiries sent to learnfarsijoon@gmail.com.</li>
-            </ul>
+            <h2 className="text-xl font-bold text-slate-900">3. Advertising Policy</h2>
+            <p>
+              Farsi-Joon enforces a strict <strong>Zero Ads During Learning</strong> policy: no advertisements are displayed inside lessons, exercises, vocabulary drills, quizzes, or cultural stories. Furthermore, no third-party advertising SDK (such as AdMob) is included in the current release.
+            </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900">4. Data Sharing & Third Parties</h2>
+            <h2 className="text-xl font-bold text-slate-900">4. Data Sharing & Third-Party Services</h2>
             <p>
-              We do not sell, trade, or rent your personal information to third parties. Data is only shared with trusted cloud hosting and infrastructure providers strictly necessary for app synchronization, subject to strict confidentiality obligations.
+              We never sell, rent, or trade your personal data. Data is processed solely through trusted Google infrastructure providers strictly necessary to deliver optional features you enable:
             </p>
+            <ul className="list-disc pl-6 space-y-2">
+              <li>Google Firebase Authentication, Cloud Firestore & App Check (optional account sign-in, progress sync, and security verification)</li>
+              <li>Google Gemini API (optional AI Persian Tutor message processing)</li>
+              <li>Google Play Billing (optional one-time purchase verification and Restore Purchase)</li>
+            </ul>
           </section>
 
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900">5. Data Retention & Account Deletion</h2>
             <p>
-              You retain full control over your personal data. You can request complete account deletion and data erasure at any time via our <a href="delete-account.html" className="text-[#0d5c5f] font-bold underline">Account Deletion Page</a> or by emailing learnfarsijoon@gmail.com. Upon request, all associated personal records are permanently deleted within 30 days.
+              You retain full control over your data at all times:
             </p>
+            <ul className="list-disc pl-6 space-y-2">
+              <li><strong>Instant In-App Deletion:</strong> Open Farsi-Joon → Settings → Delete Account to immediately delete your account and associated cloud sync data.</li>
+              <li><strong>Web or Email Request:</strong> Visit our <a href="delete-account.html" className="text-[#0d5c5f] font-bold underline">Account Deletion Page</a> or email <a href="mailto:learnfarsijoon@gmail.com" className="text-[#0d5c5f] font-bold underline">learnfarsijoon@gmail.com</a>. Verified requests are permanently fulfilled within 30 days.</li>
+            </ul>
           </section>
 
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900">6. Contact Us</h2>
             <p>
-              If you have any questions or concerns regarding this Privacy Policy, please contact us at:
+              If you have any questions about this Privacy Policy or Google Play Data Safety practices, please contact us:
             </p>
-            <div className="p-4 bg-white rounded-xl border border-amber-900/10 font-semibold text-slate-900">
-              Email: <a href="mailto:learnfarsijoon@gmail.com" className="text-[#0d5c5f] hover:underline">learnfarsijoon@gmail.com</a>
+            <div className="p-4 bg-white rounded-xl border border-amber-900/10 font-semibold text-slate-900 space-y-1">
+              <div>Support Email: <a href="mailto:learnfarsijoon@gmail.com" className="text-[#0d5c5f] hover:underline">learnfarsijoon@gmail.com</a></div>
+              <div className="text-xs text-slate-500">Application ID: com.tavana.farsijoon</div>
             </div>
           </section>
         </div>
@@ -99,11 +109,10 @@ export default function PrivacyPage() {
 
       {/* Footer */}
       <footer className="bg-slate-900 text-slate-400 py-12 px-6 lg:px-12 text-xs text-center border-t border-slate-800">
-        <p>© 2026 Farsi-Joon. All rights reserved. · <a href="index.html" className="text-teal-400 hover:underline">Home</a> · <a href="support.html" className="text-teal-400 hover:underline">Support</a></p>
+        <p>© 2026 Farsi-Joon. All rights reserved. · <a href="index.html" className="text-teal-400 hover:underline">Home</a> · <a href="terms.html" className="text-teal-400 hover:underline">Terms</a> · <a href="delete-account.html" className="text-teal-400 hover:underline">Account Deletion</a> · <a href="support.html" className="text-teal-400 hover:underline">Support</a></p>
       </footer>
     </div>
   );
 }
 
-import { createRoot } from 'react-dom/client';
 createRoot(document.getElementById('root')!).render(<PrivacyPage />);
