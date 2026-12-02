@@ -42,6 +42,8 @@ export default defineConfig(() => {
           terms: path.resolve(__dirname, 'terms.html'),
           deleteAccount: path.resolve(__dirname, 'delete-account.html'),
           support: path.resolve(__dirname, 'support.html'),
+          culture: path.resolve(__dirname, 'culture.html'),
+          blog: path.resolve(__dirname, 'blog.html'),
         },
       },
     },

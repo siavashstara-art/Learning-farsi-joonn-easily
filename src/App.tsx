@@ -68,6 +68,7 @@ export default function App() {
           <a href="#about" className="hover:text-[#0d5c5f] transition-colors whitespace-nowrap shrink-0">About</a>
           <a href="#experience" className="hover:text-[#0d5c5f] transition-colors whitespace-nowrap shrink-0">Learning Experience</a>
           <a href="#audio" className="hover:text-[#0d5c5f] transition-colors whitespace-nowrap shrink-0">Audio Stories</a>
+          <a href="culture.html" className="text-[#0d5c5f] font-bold transition-colors whitespace-nowrap shrink-0">Cultural Initiative</a>
           <a href="#founder" className="hover:text-[#0d5c5f] transition-colors whitespace-nowrap shrink-0">Founder</a>
           <a href="#why-us" className="hover:text-[#0d5c5f] transition-colors whitespace-nowrap shrink-0">Why Farsi-Joon</a>
           <a href="#faq" className="hover:text-[#0d5c5f] transition-colors whitespace-nowrap shrink-0">FAQ</a>
@@ -469,6 +470,43 @@ export default function App() {
               <img 
                 src={audioStoriesImg} 
                 alt="Audio Storytelling" 
+                className="w-full h-auto object-cover"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Cultural Heritage & Storytelling Initiative Banner */}
+      <section className="py-20 px-6 lg:px-12 bg-gradient-to-r from-[#0F766E] to-[#0d5c5f] text-white">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-7 flex flex-col gap-6 text-left">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 text-[#f6b352] rounded-full text-xs font-bold tracking-wide w-fit">
+              <Sparkles className="w-4 h-4" />
+              <span>Cultural Heritage & Storytelling Initiative</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+              A Cultural Bridge Between Peoples and Generations
+            </h2>
+            <p className="text-base sm:text-lg text-teal-100 leading-relaxed">
+              Explore our new initiative celebrating literary, historical, and oral heritage across Iran, Tajikistan, Afghanistan, Central Asia, the Caucasus, and the Indian Subcontinent.
+            </p>
+            <div className="pt-2">
+              <a 
+                href="culture.html"
+                className="inline-flex items-center gap-3 px-8 py-4 bg-white text-slate-900 font-bold rounded-2xl shadow-xl hover:bg-slate-100 transition-all transform hover:-translate-y-0.5"
+              >
+                <Globe className="w-5 h-5 text-[#0F766E]" />
+                <span>Explore Cultural Heritage Initiative →</span>
+              </a>
+            </div>
+          </div>
+          <div className="lg:col-span-5 relative">
+            <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/20">
+              <img 
+                src="/src/assets/images/culture_initiative_banner_1796181137201.jpg" 
+                alt="Cultural Heritage Initiative" 
                 className="w-full h-auto object-cover"
                 referrerPolicy="no-referrer"
               />

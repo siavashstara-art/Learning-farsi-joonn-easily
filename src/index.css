@@ -1,1 +1,14 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ADHD-friendly focus & calm typography styling */
+.adhd-focus {
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+}
+
+/* Accessible focus rings */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #0F766E;
+  outline-offset: 2px;
+}
